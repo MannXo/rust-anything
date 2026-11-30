@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `fuzz --sandbox` (and `sandbox` in the MCP `fuzz` tool) runs the original in every round as
+  `record --sandbox` does: no network, its repository read-only, and the CPU and memory limits. It
+  fails with the same message as `record --sandbox` when bubblewrap or sandbox-exec is missing,
+  instead of fuzzing unsandboxed. `fuzz` used to run the original unsandboxed always (#1051, #1088 by
+  @MannXo).
 - `gate` has a `held-out` check, so a port that matches every recorded case but not the function
   no longer passes. After `behavior` passes it runs inputs the recording does not hold through
   the original and the port: `--held-out-cases N` fresh ones per function from a seed taken from
