@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `gate`'s `coverage` check says `1 of the unit's exports has no recorded case` when a single
+  export has none, instead of `have`; two or more keep `have` (#1302, #1441 by @MannXo).
 - `obligations --evidence` ends with `1 of 3 obligations has no recorded case` for a single
   one. With no obligations at all, it and `app record` say that none were listed and point to
   `rust-anything obligations` for the families it could not enumerate, instead of `0 of 0`, which

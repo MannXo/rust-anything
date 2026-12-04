@@ -2981,8 +2981,9 @@ fn coverage_check(crate_dir: &Path, manifest: &Manifest) -> Check {
         name: "coverage",
         passed: false,
         detail: with_line(format!(
-            "{} of the unit's exports have no recorded case: {}",
+            "{} of the unit's exports {} no recorded case: {}",
             missing.len(),
+            if missing.len() == 1 { "has" } else { "have" },
             named.join(", ")
         )),
     }
@@ -3404,7 +3405,7 @@ mod tests {
         assert!(fix_for(&check("fmt", ""), dir).is_some_and(|f| f.starts_with("cargo fmt")));
         assert!(
             fix_for(
-                &check("coverage", "1 of the unit's exports have no recorded case"),
+                &check("coverage", "1 of the unit's exports has no recorded case"),
                 dir
             )
             .is_some_and(|f| f.starts_with("rust-anything record port")
@@ -4814,7 +4815,7 @@ mod guard_tests {
         assert!(
             check
                 .detail
-                .contains("1 of the unit's exports have no recorded case")
+                .contains("1 of the unit's exports has no recorded case")
         );
         assert!(
             check.detail.contains("export:src/a.ts#g"),
