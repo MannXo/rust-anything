@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `gate`'s `error cases` line says what it counts and names it: "the 1 function that raises an
+  error on purpose (`chunk`) has a recorded failing case", and up to three names, then "and N
+  more", when there are several. It no longer reads as if only one function can fail next to a
+  `panics` line that lists the others (#1460, #1548 by @MannXo).
 - `docs/faq.md`, `docs/STATUS.md`, `docs/languages.md`, their Tamil copies and the skill's Swift
   notes (`languages/swift.md`) no longer list `bench` among what Swift lacks: `bench` has timed
   Swift crates since #1052. The Swift row of `docs/STATUS.md` names `bench` among what was tested in
