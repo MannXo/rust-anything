@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- C: `getppid`, `geteuid`, `getgid` and `getegid` count as reading the process, as `getpid` and
+  `getuid` already did, in `analyze` and `bridge` (#1929, #1937 by @MannXo).
 - `map` shows the last gate outcome for every port in its Markdown report and marks
   results from an earlier port version (#1893 by @jakezwang).
 - `spec check` and the MCP `spec_check` tool report the path when `spec/SPEC.md`

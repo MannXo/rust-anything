@@ -372,7 +372,11 @@ fn environment(lang: Lang) -> &'static [&'static str] {
             "getlogin(",
             "getlogin_r(",
             "getpid(",
+            "getppid(",
             "getuid(",
+            "geteuid(",
+            "getgid(",
+            "getegid(",
             "uname(",
         ],
     }
@@ -2786,6 +2790,8 @@ mod tests {
                 Lang::C,
                 "int f(int x) {\n    char buf[64];\n    gethostname(buf, sizeof buf);\n    return buf[0] + x;\n}",
             ),
+            (Lang::C, "int f(int x) {\n    return (int)getppid() + x;\n}"),
+            (Lang::C, "int f(int x) {\n    return (int)geteuid() + x;\n}"),
         ];
         for (lang, code) in env {
             let why = reason(*lang, &["x"], code);
